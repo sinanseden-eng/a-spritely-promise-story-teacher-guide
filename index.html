@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Spritely Promise - Interactive Teacher Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .story-text {
+            font-family: 'Lora', serif;
+            font-size: 1.125rem;
+            line-height: 2;
+            color: #1e293b;
+        }
+
+        /* The clickable triggers hidden in the text */
+        .guide-trigger {
+            border-bottom: 2px dashed #818cf8;
+            background-color: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0 2px;
+            border-radius: 4px;
+        }
+
+        .guide-trigger:hover {
+            background-color: #e0e7ff;
+            color: #4338ca;
+            border-bottom-style: solid;
+        }
+
+        .guide-trigger.active {
+            background-color: #c7d2fe;
+            color: #312e81;
+            border-bottom-style: solid;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row h-screen">
+
+    <!-- LEFT PANEL: THE STORY -->
+    <main class="w-full md:w-2/3 h-screen overflow-y-auto p-6 md:p-12 lg:px-20 bg-white shadow-xl z-0 pb-32">
+        <div class="max-w-3xl mx-auto">
+            <header class="mb-10 border-b pb-6">
+                <p class="text-indigo-600 font-bold uppercase tracking-widest text-xs mb-2">Interactive Reading Text</p>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-2 font-serif">A Spritely Promise</h1>
+                <p class="text-slate-500 italic">Click the underlined phrases to reveal teaching notes, discussion points, and critical thinking questions.</p>
+            </header>
+
+            <div class="story-text space-y-6">
+                <p class="text-center mb-4"><span class="guide-trigger font-bold uppercase tracking-widest text-sm text-indigo-600 bg-indigo-50 px-4 py-2 rounded-full border border-indigo-200 shadow-sm" onclick="showNote('note-pre', this)"><i class="fa-solid fa-eye mr-2"></i>Pre-Reading: Setting the Scene</span></p>
+
+                <p>Ellie and Luke first saw the forest sprites on a beautiful, hot day in the middle of summer. They were out walking with their dog, Brock, who looked like a badger, with a big white strip across his head and down his snout.</p>
+
+                <p><span class="guide-trigger" onclick="showNote('note-1', this)">The sprites were busy chasing each other round and round a sprawling oak tree;</span> an ancient tree that was the last surviving one in a big field now used to grow crops of maize, barley and wheat. This year it was maize, which was tall and strong as it swayed in the wind like long rows of synchronized dancers.</p>
+
+                <p>Brock disappeared into the maize following the scent of a fox, and Ellie and Luke dashed after him. He suddenly burst out of the maize, startling the playful sprites, who immediately ran for cover, and <span class="guide-trigger" onclick="showNote('note-2', this)">dived into a small hole in the bole of the tree.</span> Ellie and Luke caught sight of them just as they disappeared.</p>
+
+                <p>'Wow,' gasped Ellie in amazement. 'Did you see that?' They had heard about <span class="guide-trigger" onclick="showNote('note-3', this)">sprites, fairies and goblins in fairy stories,</span> but never thought they would ever see any.</p>
+
+                <p>The breeze had now become so strong that the mighty boughs of the tree creaked and groaned.</p>
+
+                <p><span class="guide-trigger" onclick="showNote('note-4', this)">'The tree is singing,' said Ellie.</span> 'Listen!' They both stopped and listened. The sound was both beautiful and eerie at the same time.</p>
+
+                <p>Luke bent down and called into the hole. 'We won't hurt you. We're really sorry we scared you. Please come out.' But there was no sign of the sprites. Ellie and Luke now began to wonder whether they had actually seen them or whether it was just a trick of the light or their imaginations running wild.</p>
+
+                <p>They spent most of the summer playing by the tree. They had picnics there, and would spend long afternoons reading books and magazines, and listening to the sound of the wind singing through the leaves and branches. They didn't see the sprites again and forgot all about them.</p>
+
+                <p>Then one day, when it was very windy, they arrived at the tree, and heard music and laughter just like the first time they had seen the sprites. This time they approached the tree very cautiously and quietly. The sprites were jumping from bough to bough, and laughing as they tagged each other.</p>
+
+                <p>'Hello,' said Ellie in a gentle whisper. The sprites stopped their chasing, and stood on the lowest branch of the tree, looking down at them. 'We won't harm you,' said Ellie. 'We just want to be friends.'</p>
+
+                <p>Suddenly, the female sprite dropped to the ground, ran towards Ellie, tapped her on the arm, and said: 'Tag. You're it!' She scampered off around the tree. Ellie squealed with delight, and ran after her, but the sprite was very quick and was soon swinging back up into the tree.</p>
+
+                <p>The long summer holidays passed slowly and the children and the sprites became the best of friends. They learned that the sprites were called Neboah and Filigrim, and that they lived in a big space underneath the tree.</p>
+
+                <p>As autumn approached the crops were harvested, and the tree stood out in the bare field. It was almost time to start back at school.</p>
+
+                <p>'We will really miss playing with you every day,' Ellie said sadly.</p>
+
+                <p>'Yes, but you will have all your friends at school to play with instead,' said Neboah. 'And you can still come to see us at the weekends.'</p>
+
+                <p>'Yeah, everyone is going to be amazed about our adventures with you. I can't wait to tell them,' said Luke excitedly.</p>
+
+                <p>A look of complete shock came over Filigrim's face. <span class="guide-trigger" onclick="showNote('note-5', this)">'You must never ever, ever tell anyone about us,' she said sternly. 'You must promise.'</span></p>
+
+                <p>Ellie and Luke were disappointed that they couldn't share their news with their school friends, but they both said: 'We promise!'</p>
+
+                <p>'Why is it so important that we don't tell anyone though?' asked Luke.</p>
+
+                <p><span class="guide-trigger" onclick="showNote('note-6', this)">'Our homes in the forest have already been destroyed.</span> The last few trees here on this land are the only ones left. If people find out about us, they will be curious about us, and we will never be safe.'</p>
+
+                <p>Although they were really disappointed, Ellie and Luke understood, and swore that they wouldn't tell anyone.</p>
+
+                <p>*****</p>
+
+                <p>The children went back to school and faithfully kept their secret about their newfound friends, and didn't breathe a word to anyone. All winter they went to play with Neboah and Filigrim each weekend, and their friendship grew stronger and stronger.</p>
+
+                <p>One beautiful spring day they saw three men by the tree. They had clipboards and tape measures, and wore hard yellow hats and bright yellow coats over the top of their suits. They were measuring the tree and writing things down. Ellie and Luke returned home very worried. They had not seen anyone else by the tree before. What was happening? Why were they taking measurements? Was something going to happen to the tree?</p>
+
+                <p>'We have to find out what's going on,' declared Luke. 'Let's go and ask the farmer. He's bound to know what's happening.'</p>
+
+                <p>That afternoon, they saw the farmer on his tractor ploughing another field. They waved to him and he came over to speak to them.</p>
+
+                <p>'Hello,' he said. 'I saw you waving. Are you OK? Is there something wrong?'</p>
+
+                <p>'We saw some men by the oak tree in the big field. Is something going to happen to it? Only it's our favourite tree,' said Ellie.</p>
+
+                <p>'Oh dear!' said the farmer. 'I'm really sorry. <span class="guide-trigger" onclick="showNote('note-7', this)">That old tree has to come down for the new road that's being built.</span> The men you saw were working out the best way to chop it down.'</p>
+
+                <p>'No!' cried Ellie. 'You can't chop it down. It's ....'</p>
+
+                <p>Luke tugged Ellie's sleeve sharply, and glared at her. 'Thanks for telling us,' he said to the farmer. 'Come on, Ellie. We've got to get home now.' He dragged her away before she could say anything else.</p>
+
+                <p>When they were out of earshot of the farmer, he turned to her and said, <span class="guide-trigger" onclick="showNote('note-8', this)">'You nearly gave the game away, silly. We promised we wouldn't tell anyone.'</span></p>
+
+                <p>Ellie and Luke spent the next few days desperately worried about what to do. They tried as hard as they could to think of a solution to help Neboah and Filigrim, but although they wracked their brains, there was nothing they could think of to stop their friends' home from being destroyed.</p>
+
+                <p>Their school friends all noticed their sad mood, and asked them what was wrong.</p>
+
+                <p>'Nothing!' Ellie and Luke replied. 'We're fine.' But it was obvious to everyone that they weren't.</p>
+
+                <p>'You've both been like this for days now,' their Mum said, worriedly. 'What on earth is the matter?'</p>
+
+                <p>'We can't tell you,' they said.</p>
+
+                <p>'Why ever not?'</p>
+
+                <p>'Because we made a promise!' explained Luke, looking even more downhearted than ever. If they couldn't even tell Mum, then who could they tell?</p>
+
+                <p>Their Mum smiled at them. <span class="guide-trigger" onclick="showNote('note-9', this)">'You know, a problem shared is a problem halved,' she said, trying to cheer them up.</span> 'And if you do tell me, I promise not to tell a soul about your promise. Cross my heart.'</p>
+
+                <p>'You're right,' Luke agreed. 'We should tell you. But you're never going to believe us.'</p>
+
+                <p>Ellie nodded. Mum knew all about tree preservation orders, she thought. She just might be able to save the tree.</p>
+
+                <p class="text-center py-6 text-slate-400">***</p>
+                
+                <p class="text-center"><span class="guide-trigger font-bold uppercase tracking-widest text-sm" onclick="showNote('note-10', this)">Post-Reading: Cross-Curricular Activity</span></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- RIGHT PANEL: TEACHER'S GUIDE & NOTES -->
+    <aside class="w-full md:w-1/3 bg-slate-50 border-l border-slate-200 h-screen sticky top-0 overflow-y-auto flex flex-col shadow-[-10px_0_20px_rgba(0,0,0,0.03)] z-10">
+        
+        <div class="bg-indigo-900 text-white p-6 shadow-md">
+            <h2 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> Teacher's Guide</h2>
+            <p class="text-indigo-200 text-sm mt-1">Click highlights in the text to load specific prompts.</p>
+        </div>
+
+        <div id="notes-container" class="p-6 flex-grow flex items-center justify-center">
+            <!-- Default Empty State -->
+            <div id="default-state" class="text-center text-slate-400">
+                <div class="text-6xl mb-4 opacity-50"><i class="fa-regular fa-hand-pointer"></i></div>
+                <p class="text-lg">Waiting for selection...</p>
+                <p class="text-sm mt-2 max-w-[250px] mx-auto">Explore the story on the left and click the underlined phrases to access your teaching notes.</p>
+            </div>
+
+            <!-- Dynamic Content Container -->
+            <div id="dynamic-content" class="hidden w-full h-full flex flex-col items-start fade-in">
+                <!-- Content gets injected here via JS -->
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        // Database of Teacher Notes, Questions, and Discussions
+        const notesData = {
+            'note-pre': {
+                tag: 'Pre-Reading',
+                tagColor: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+                icon: 'fa-solid fa-eye',
+                title: 'Setting the Scene',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-4">Activities to spark imagination before reading:</p>
+                    
+                    <div class="space-y-4 text-sm text-slate-700">
+                        <div class="bg-white p-4 rounded border border-slate-200 shadow-sm">
+                            <span class="font-bold text-indigo-800 block mb-1 text-base"><i class="fa-solid fa-headphones mr-1"></i> Idea 1: Sensory Soundscape</span>
+                            <p>Play a 1-minute audio clip of heavy wind blowing through trees or a rustling cornfield. Have students close their eyes. Ask: <em>"Where are you? What time of year is it? If you listen closely to the wind, what else might be hiding in the sounds?"</em></p>
+                        </div>
+                        <div class="bg-white p-4 rounded border border-slate-200 shadow-sm">
+                            <span class="font-bold text-indigo-800 block mb-1 text-base"><i class="fa-solid fa-pencil mr-1"></i> Idea 2: The "Sprite" Brainstorm</span>
+                            <p>Write the word <strong>"Sprite"</strong> on the board (or say it aloud if no board is available). Before reading the author's description, have students do a 2-minute quick sketch or write 3 adjectives describing what they think a forest sprite looks like, acts like, and where it lives.</p>
+                            <div class="bg-indigo-50 p-3 mt-3 rounded border border-indigo-100">
+                                <p class="text-indigo-900 font-bold uppercase tracking-widest text-[10px] mb-2">Guiding Ideas (If students struggle):</p>
+                                <ul class="list-disc pl-5 text-indigo-800 space-y-1 text-sm">
+                                    <li><strong>Looks like:</strong> Tiny, glowing, transparent, wearing green/brown camouflage, having dragonfly wings, or pointy ears.</li>
+                                    <li><strong>Acts like:</strong> Mischievous, incredibly fast, shy around humans, playful, or fiercely protective of nature.</li>
+                                    <li><strong>Lives in:</strong> Inside hollow trees, under large mushrooms, deep in roots, or hiding in tall grass.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded border border-slate-200 shadow-sm">
+                            <span class="font-bold text-indigo-800 block mb-1 text-base"><i class="fa-solid fa-user-secret mr-1"></i> Idea 3: The Secret Keeper</span>
+                            <p>Ask the class: <em>"If you discovered something truly magical and rare in your local park, would you tell your parents, tell the news, or keep it a complete secret? Why?"</em></p>
+                        </div>
+                    </div>
+                `
+            },
+            'note-1': {
+                tag: 'Comprehension',
+                tagColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                icon: 'fa-solid fa-circle-question',
+                title: 'Initial Encounter',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">Ask the Children:</p>
+                    <ul class="list-disc pl-5 text-slate-600 space-y-2 mb-4">
+                        <li>Why did the sprites not notice Ellie and Luke at first?</li>
+                    </ul>
+                    <div class="bg-emerald-50 p-3 rounded text-sm text-emerald-800 border border-emerald-100">
+                        <i class="fa-solid fa-key mr-1"></i> <strong>Key:</strong> Because the sprites were completely distracted, busy playing and chasing each other around the ancient oak tree.
+                    </div>
+                `
+            },
+            'note-2': {
+                tag: 'Comprehension',
+                tagColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                icon: 'fa-solid fa-circle-question',
+                title: 'The Sprites\' Home',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">Ask the Children:</p>
+                    <ul class="list-disc pl-5 text-slate-600 space-y-2 mb-4">
+                        <li>Where did the sprites live in the tree?</li>
+                    </ul>
+                    <div class="bg-emerald-50 p-3 rounded text-sm text-emerald-800 border border-emerald-100">
+                        <i class="fa-solid fa-key mr-1"></i> <strong>Key:</strong> They lived in a big space underneath the tree, entering through a small hole in the bole (trunk).
+                    </div>
+                `
+            },
+            'note-3': {
+                tag: 'Theory of Knowledge',
+                tagColor: 'bg-purple-100 text-purple-700 border-purple-200',
+                icon: 'fa-solid fa-brain',
+                title: 'Imagination vs. Reality',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">TOK Discussion Prompts:</p>
+                    <ul class="list-disc pl-5 text-slate-600 space-y-3 mb-6">
+                        <li><strong>1.</strong> Is the existence of sprites in the story considered "knowledge" or "belief"?</li>
+                        <li><strong>2.</strong> Can imagination actively produce knowledge?</li>
+                        <li><strong>3.</strong> Who "knows" more truth in the story: the children, the adults, or the sprites?</li>
+                    </ul>
+                    
+                    <div class="bg-purple-50 p-4 rounded-lg border border-purple-200 shadow-inner">
+                        <p class="text-purple-900 font-bold mb-3 uppercase tracking-widest text-[11px] flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb"></i> Guiding Ideas for Teachers
+                        </p>
+                        
+                        <div class="space-y-4 text-sm text-slate-700">
+                            <div>
+                                <span class="font-bold text-purple-800 block mb-1">Prompt 1 (Knowledge vs. Belief):</span>
+                                <p>Help students differentiate between justified true belief and subjective belief. For the children who physically interacted with Neboah and Filigrim, it is <em>experiential knowledge</em>. For the adults (like the Mum or farmer), it would only be a <em>belief</em> or fantasy. This shows how "knowledge" is strictly tied to personal perspective and experience.</p>
+                            </div>
+                            <div class="border-t border-purple-200 pt-3">
+                                <span class="font-bold text-purple-800 block mb-1">Prompt 2 (Imagination as a Tool):</span>
+                                <p>While imagination doesn't produce hard scientific facts, it produces <em>ethical and emotional knowledge</em>. The children's openness to the "imaginary" allows them to empathize with the environment and understand the intrinsic value of the old tree, whereas the adults only see it as a physical obstacle for a road.</p>
+                            </div>
+                            <div class="border-t border-purple-200 pt-3">
+                                <span class="font-bold text-purple-800 block mb-1">Prompt 3 (Hierarchy of Truth):</span>
+                                <p>This depends on the <em>type</em> of truth. Adults hold the pragmatic "real world" truth (the road is being built). The sprites hold the natural/ecological truth. The children hold a unique "bridge" truth—they are the only ones burdened with the knowledge of both worlds, which creates their moral dilemma.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'note-4': {
+                tag: 'Comprehension',
+                tagColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                icon: 'fa-solid fa-circle-question',
+                title: 'The Singing Tree',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">Ask the Children:</p>
+                    <ul class="list-disc pl-5 text-slate-600 space-y-2 mb-4">
+                        <li>Why was the tree singing?</li>
+                    </ul>
+                    <div class="bg-emerald-50 p-3 rounded text-sm text-emerald-800 border border-emerald-100">
+                        <i class="fa-solid fa-key mr-1"></i> <strong>Key:</strong> A strong breeze was blowing through the mighty boughs and leaves, making beautiful, eerie sounds.
+                    </div>
+                `
+            },
+            'note-5': {
+                tag: 'Discussion',
+                tagColor: 'bg-rose-100 text-rose-700 border-rose-200',
+                icon: 'fa-solid fa-comments',
+                title: 'The Value of Promises',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">Points for Discussion:</p>
+                    <ul class="list-disc pl-5 text-slate-600 space-y-3">
+                        <li>Explain to the children the importance of keeping promises that they make.</li>
+                        <li>In the story the promise is made to make-believe characters. Ask the children whether they think this makes the promise more important or less important? <strong>Why/why not?</strong></li>
+                        <li><em>Comprehension check:</em> What exact promise did Ellie and Luke make? (Answer: To never tell anyone about the sprites).</li>
+                    </ul>
+                `
+            },
+            'note-6': {
+                tag: 'Comprehension',
+                tagColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                icon: 'fa-solid fa-circle-question',
+                title: 'The Threat to the Sprites',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">Ask the Children:</p>
+                    <ul class="list-disc pl-5 text-slate-600 space-y-2 mb-4">
+                        <li>What do you think would happen to Neboah and Filigrim if their home was destroyed?</li>
+                    </ul>
+                    <div class="bg-emerald-50 p-3 rounded text-sm text-emerald-800 border border-emerald-100">
+                        <i class="fa-solid fa-lightbulb mr-1"></i> <strong>Insight:</strong> They would have nowhere left to go, as their previous forest homes were already destroyed. If exposed, they would "never be safe" from human curiosity.
+                    </div>
+                `
+            },
+            'note-7': {
+                tag: 'Problem-Solving',
+                tagColor: 'bg-sky-100 text-sky-700 border-sky-200',
+                icon: 'fa-solid fa-road',
+                title: 'Nature vs. Progress',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">Comprehension Check:</p>
+                    <p class="text-slate-600 mb-4">Why was the tree going to be pulled down? <em>(To make way for a new road).</em></p>
+                    
+                    <div class="bg-sky-50 p-4 rounded border border-sky-200">
+                        <p class="text-sky-900 font-bold mb-2 uppercase tracking-widest text-xs">Real World Connection</p>
+                        <p class="text-sky-800 text-sm">Discuss different situations where <strong>environmental values clash with other social needs</strong>, exactly as we see in the story with the old tree vs. the building of the new road. Which side usually wins in the real world?</p>
+                    </div>
+                `
+            },
+            'note-8': {
+                tag: 'Empathy Skills',
+                tagColor: 'bg-amber-100 text-amber-700 border-amber-200',
+                icon: 'fa-solid fa-heart',
+                title: 'Secrets & Solutions',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">The Moral Dilemma:</p>
+                    <ul class="list-disc pl-5 text-slate-600 space-y-3 mb-4">
+                        <li>Discuss when it is important to <strong>keep a secret</strong> or confidence, and when it is important for them to <strong>tell an adult</strong> or carer if they have concerns.</li>
+                        <li>Ask the children whether they think Ellie and Luke were right to break their promise. Why/why not?</li>
+                    </ul>
+                    
+                    <div class="bg-amber-50 p-4 rounded border border-amber-200">
+                        <p class="text-amber-900 font-bold mb-1 uppercase tracking-widest text-xs"><i class="fa-solid fa-lightbulb"></i> Brainstorming Task</p>
+                        <p class="text-amber-800 text-sm">What <strong>other solution</strong> could you come up with in order to save the tree without breaking the promise?</p>
+                    </div>
+                `
+            },
+            'note-9': {
+                tag: 'Language Extension',
+                tagColor: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+                icon: 'fa-solid fa-language',
+                title: 'Idioms & Meanings',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">Analyzing the Text:</p>
+                    <p class="text-slate-600 mb-4">What does Ellie and Luke's Mum mean when she says 'A problem shared is a problem halved'?</p>
+                    
+                    <div class="bg-indigo-50 p-4 rounded border border-indigo-200 mt-2">
+                        <p class="text-indigo-900 font-bold mb-1 uppercase tracking-widest text-xs">Student Task</p>
+                        <p class="text-indigo-800 text-sm">Find <strong>other idioms</strong> in English (or in your native language) that have the exact same or a very similar meaning.</p>
+                    </div>
+                `
+            },
+            'note-10': {
+                tag: 'Cross-Curricular',
+                tagColor: 'bg-pink-100 text-pink-700 border-pink-200',
+                icon: 'fa-solid fa-book-open',
+                title: 'Fairy Tales & Dilemmas',
+                content: `
+                    <p class="text-slate-700 font-semibold mb-2">Final Group Activity:</p>
+                    <p class="text-slate-600">Select four or five well-known fairy tales that highlight a good use of a <strong>moral dilemma</strong>.</p>
+                    <p class="text-slate-500 text-sm mt-4 italic">Examples you can suggest: Robin Hood (stealing to help the poor), The Little Mermaid (giving up her voice/family for love), Jack and the Beanstalk (stealing from the giant).</p>
+                `
+            }
+        };
+
+        function showNote(noteId, triggerElement) {
+            // Remove active class from all triggers
+            document.querySelectorAll('.guide-trigger').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Add active class to clicked trigger
+            triggerElement.classList.add('active');
+
+            // Hide default state
+            document.getElementById('default-state').classList.add('hidden');
+            
+            // Get content container
+            const container = document.getElementById('dynamic-content');
+            
+            // Reset animation
+            container.classList.remove('fade-in');
+            void container.offsetWidth; // trigger reflow
+            
+            // Populate data
+            const data = notesData[noteId];
+            
+            container.innerHTML = `
+                <div class="w-full h-full flex flex-col">
+                    <span class="inline-block px-3 py-1 rounded border text-xs font-bold uppercase tracking-widest mb-4 w-max ${data.tagColor}">
+                        <i class="${data.icon} mr-1"></i> ${data.tag}
+                    </span>
+                    
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-3 font-serif">${data.title}</h3>
+                    
+                    <div class="text-base leading-relaxed">
+                        ${data.content}
+                    </div>
+
+                    <div class="mt-auto pt-8">
+                         <button onclick="resetGuide()" class="text-slate-400 hover:text-slate-600 text-sm font-semibold transition-colors">
+                            <i class="fa-solid fa-xmark mr-1"></i> Close Note
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Show container & animate
+            container.classList.remove('hidden');
+            container.classList.add('fade-in');
+        }
+
+        function resetGuide() {
+             document.querySelectorAll('.guide-trigger').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('dynamic-content').classList.add('hidden');
+            document.getElementById('default-state').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
